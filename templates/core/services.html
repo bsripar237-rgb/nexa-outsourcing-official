@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Nexa Outsourcing</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <nav class="navbar">
+        <a href="/" class="logo">NEXA<span>.</span></a>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/services/">Services</a></li>
+            <li><a href="/#about">About</a></li>
+            <li><a href="/contact/">Contact</a></li>
+        </ul>
+
+        <a href="/contact/" class="nav-btn">Get Started</a>
+    </nav>
+</header>
+
+<section class="services" id="services">
+
+    <div class="section-heading">
+        <span>WHAT WE DO</span>
+        <h2>Our Services</h2>
+        <p>Smart digital solutions for modern businesses.</p>
+    </div>
+
+    <div class="service-grid">
+
+        {% for service in services %}
+
+        <div class="service-card">
+
+            <div class="service-icon">
+
+                {% if service.title == "Web Development" %}
+
+                <!-- Web Development Icon -->
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="14" rx="2"/>
+                    <path d="M8 21h8M12 18v3"/>
+                    <path d="m8 10 2 2-2 2m4 0h3"/>
+                </svg>
+
+                {% elif service.title == "Backend Development" %}
+
+                <!-- Backend Development Icon -->
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="7" rx="2"/>
+                    <rect x="3" y="14" width="18" height="7" rx="2"/>
+                    <path d="M7 6.5h.01M7 17.5h.01"/>
+                    <path d="M11 6.5h6M11 17.5h6"/>
+                </svg>
+
+                {% elif service.title == "API Development" %}
+
+                <!-- API Development Icon -->
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m8 5-5 7 5 7"/>
+                    <path d="m16 5 5 7-5 7"/>
+                    <path d="m14 3-4 18"/>
+                </svg>
+
+                {% else %}
+
+                <!-- Default Icon -->
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M8 12h8M12 8v8"/>
+                </svg>
+
+                {% endif %}
+
+            </div>
+
+            <h3>{{ service.title }}</h3>
+
+            <p>{{ service.description }}</p>
+
+            <a href="/contact/" class="service-link">
+                Get Started →
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <div class="service-card">
+            <h3>No Services Available</h3>
+            <p>Our services will be available soon.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<footer class="footer">
+    <a href="/" class="logo">NEXA<span>.</span></a>
+    <p>© 2026 Nexa Outsourcing. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
